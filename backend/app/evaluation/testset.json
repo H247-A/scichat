@@ -1,0 +1,69 @@
+{
+  "paper": {
+    "title": "Attention Is All You Need",
+    "arxiv_id": "1706.03762",
+    "source_url": "https://arxiv.org/abs/1706.03762"
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the main contribution of this paper?",
+      "type": "whole_paper",
+      "ground_truth": "The paper proposes the Transformer, a new neural network architecture based solely on attention mechanisms, entirely dispensing with recurrence and convolutions for sequence transduction tasks."
+    },
+    {
+      "id": "q2",
+      "question": "What loss function does the Transformer use for training?",
+      "type": "specific",
+      "ground_truth": "The model is trained with cross-entropy loss, with label smoothing of value 0.1 applied during training."
+    },
+    {
+      "id": "q3",
+      "question": "How many parameters does the base Transformer model have?",
+      "type": "specific",
+      "ground_truth": "The base Transformer model has approximately 65 million parameters."
+    },
+    {
+      "id": "q4",
+      "question": "What is the key difference between multi-head attention and single-head attention?",
+      "type": "specific",
+      "ground_truth": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions, while single-head attention averages these effects. Multi-head attention projects queries, keys, and values h times with different learned linear projections."
+    },
+    {
+      "id": "q5",
+      "question": "What BLEU score does the big Transformer achieve on the WMT 2014 English-to-German translation task?",
+      "type": "specific",
+      "ground_truth": "The big Transformer model achieves a BLEU score of 28.4 on WMT 2014 English-to-German translation."
+    },
+    {
+      "id": "q6",
+      "question": "How does positional encoding work in the Transformer?",
+      "type": "specific",
+      "ground_truth": "Positional encodings use sine and cosine functions of different frequencies added to input embeddings. Specifically, PE(pos,2i) = sin(pos/10000^(2i/d_model)) and PE(pos,2i+1) = cos(pos/10000^(2i/d_model))."
+    },
+    {
+      "id": "q7",
+      "question": "Compare the Transformer's methodology with RNN-based approaches.",
+      "type": "multi_section",
+      "ground_truth": "Unlike RNN-based approaches that process sequences step-by-step and have limited parallelizability, the Transformer uses only attention mechanisms, allowing significantly more parallelization. It also reaches state-of-the-art translation quality after substantially less training time."
+    },
+    {
+      "id": "q8",
+      "question": "What optimizer was used and with what learning rate schedule?",
+      "type": "specific",
+      "ground_truth": "The Adam optimizer was used with beta1=0.9, beta2=0.98, epsilon=1e-9. The learning rate varied with a warmup schedule: lrate = d_model^(-0.5) * min(step_num^(-0.5), step_num * warmup_steps^(-1.5)) with warmup_steps=4000."
+    },
+    {
+      "id": "q9",
+      "question": "Summarize the key experimental findings of the paper.",
+      "type": "whole_paper",
+      "ground_truth": "The Transformer achieves state-of-the-art BLEU scores on WMT 2014 English-to-German (28.4) and English-to-French (41.8) translation tasks, outperforming all previously published single models and ensembles while requiring significantly less training compute. It also generalizes well to English constituency parsing."
+    },
+    {
+      "id": "q10",
+      "question": "What regularization techniques are applied?",
+      "type": "specific",
+      "ground_truth": "Three regularization techniques are applied: residual dropout (P_drop=0.1) applied to the output of each sub-layer before adding residuals and to embedding+positional encoding sums, label smoothing (epsilon_ls=0.1), and weight tying between input/output embeddings and pre-softmax transformation."
+    }
+  ]
+}
